@@ -1,276 +1,220 @@
-<h3 align="center">
-	<img src="https://avatars.githubusercontent.com/u/257101280?s=200&v=4" width="100" alt="Logo"/><br/>
-	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/misc/transparent.png" height="30" width="0px"/>
-	Colony
-	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/misc/transparent.png" height="30" width="0px"/>
-</h3>
-
 <div align="center">
 
-**Small, focused desktop apps for Linux, installed and kept up to date by one launcher.**
+<img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/colony.svg" width="880" alt="Project Colony drawn as a colony in space: Colony is the world in the middle, and every ring around it carries a family of programs. The outer ring, still being built, holds the programs that are not released yet.">
+
+[Get Colony](#get-colony) | [The programs](#the-programs) | [Being built](#being-built) | [Themes](#fifty-nine-worlds) | [The rest of the colony](#the-rest-of-the-colony) | [Join in](#join-in)
 
 </div>
 
-<h6 align="center">
-  <a href="#-the-apps">Apps</a>
-  ·
-  <a href="#-philosophy">Philosophy</a>
-  ·
-  <a href="#-tech-stack">Tech Stack</a>
-  ·
-  <a href="#-theming">Theming</a>
-  ·
-  <a href="#-contributing">Contributing</a>
-</h6>
+Project Colony is a family of small desktop programs. Each one does one job, nearly all are written in Rust, and all of them are free software. They are made for Linux first, and most also run on Windows and macOS.
 
-<p align="center">
-	<a href="https://github.com/Project-Colony"><img src="https://img.shields.io/badge/organization-Project--Colony-b4befe?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e" alt="Organization"></a>
-	<a href="https://github.com/Project-Colony/Colony"><img src="https://img.shields.io/badge/built%20with-Rust-fab387?style=for-the-badge&logo=rust&logoColor=cdd6f4&labelColor=1e1e2e" alt="Built with Rust"></a>
-	<a href="#-license"><img src="https://img.shields.io/badge/license-GPL--3.0-a6e3a1?style=for-the-badge&logoColor=cdd6f4&labelColor=1e1e2e" alt="License: GPL-3.0"></a>
-</p>
+Colony is the world in the middle, and every ring around it carries a family of programs. The outer ring is still being built, like the programs on it.
 
-&nbsp;
+## Get Colony
 
-<p align="center">
-Colony is an ecosystem of small, focused desktop utilities, nearly all of them built with Rust.<br/>
-Instead of one monolithic tool that does everything poorly, Colony offers a curated set of apps,<br/>
-each designed to do one thing well, with native performance and themeable interfaces.
-</p>
+[Colony](https://github.com/Project-Colony/Colony) is the launcher, and the only thing you need to install yourself. It lists the programs below, installs the one you pick, and keeps it up to date.
 
-<p align="center">
-The <a href="https://github.com/Project-Colony/Colony">Colony launcher</a> ties them together: it installs, updates and launches<br/>
-every app that publishes a <code>colony.json</code> manifest and a release build it can match to your platform,<br/>
-and lists the apps already on your system alongside them.
-</p>
+On Arch Linux, from the AUR:
 
-&nbsp;
+```sh
+paru -S colony-bin
+```
 
-<h3 align="center">🧩 The Apps</h3>
+Everywhere else, take the file for your system from the [latest release](https://github.com/Project-Colony/Colony/releases/latest).
 
-<div align="center">
+Every file Colony installs is signed. Colony checks the signature before the program runs for the first time, and refuses a file that does not match or that is older than the one you have.
 
-| App | What it does | Builds | In Colony |
-|:---|:---|:---:|:---:|
-| **[Colony](https://github.com/Project-Colony/Colony)** | Launcher and app store for the whole ecosystem | Linux · Windows · macOS | it *is* the store |
-| **[Eidos](https://github.com/Project-Colony/Eidos)** | Native Linux mod manager for Bethesda games: mods are merged into a private, per-launch FUSE view, so the game directory is never touched. Listed in Colony, but installed from its release tarball with the bundled `install.sh` (or `makepkg` on Arch) | Linux | listed only |
-| **[Colony Firewall Control](https://github.com/Project-Colony/Colony-Firewall-Control)** | Application-aware outbound firewall, a Rust port of opensnitch with per-app prompts, a CLI and a tray companion | Linux | listed only |
-| **[Raven](https://github.com/Project-Colony/Raven)** | Experimental: runs Windows programs from Linux against a real Windows installation mounted as C:, with Wine kept only at the syscall boundary | Linux | ✅ |
-| **[Grape](https://github.com/Project-Colony/Grape)** | Music player for the music you already own: your folder is the library, with tag and cover art reading | Linux · Windows · macOS | ✅ |
-| **[SphereCord](https://github.com/Project-Colony/SphereCord)** | Discord client (a fork of Equibop) with Equicord preinstalled and the Colony palettes bundled in | Linux · Windows | ✅ Linux |
-| **[Spotter](https://github.com/Project-Colony/Spotter)** | Game library tracker: imports Steam, GOG, Epic, Xbox and PlayStation, follows playtime and achievements | Linux · Windows · macOS | ✅ |
-| **[D1Gg2r](https://github.com/Project-Colony/D1Gg2r)** | System monitor: live CPU, memory, disk, network, temperature, GPU and processes, with persistent history | Linux · Windows · macOS | ✅ |
-| **[orCAL](https://github.com/Project-Colony/orCAL)** | Desktop calculator, in a phone-shaped window or a tablet one with a scientific keypad | Linux · Windows · macOS | ✅ |
-| **[SAM · Colony Edition](https://github.com/Project-Colony/SAM-Colony-Edition)** | Steam achievement manager: browse, unlock and edit the stats of games you own | Linux · Windows · macOS | ✅ |
-| **[Lilypad](https://github.com/Project-Colony/Lilypad-Vault)** | Local-first password manager: several encrypted vaults, with a desktop app, a terminal interface and a command-line client sharing one core | Linux · Windows · macOS | ✅ |
-| **[Collector](https://github.com/Project-Colony/Collector)** | Terminal system monitor: CPU, memory, disks, network and processes, live in any terminal, locally or over SSH | Linux · Windows · macOS | ✅ |
-| **[MemoryStick](https://github.com/Project-Colony/MemoryStick)** | Markdown viewer that renders a file the way GitHub does, with highlighted code, math, Mermaid diagrams and a table of contents | Linux · Windows · macOS | ✅ |
-| **[Xion](https://github.com/Project-Colony/Xion)** | File explorer with tabs, a sidebar of drives and favourites, and list and grid views. Its interface is in French only until the next release, which adds English | Linux · Windows | ✅ |
-| **[Oasis](https://github.com/Project-Colony/Oasis)** | Current weather in a native notification, one hotkey away: a small background program with no window, and no account or API key | Linux · Windows · macOS | ✅ |
-| **[Exospine](https://github.com/Project-Colony/Exospine)** | Portable desktop email client (IMAP, SMTP, OAuth2). No release yet, so Colony lists it without a download | none yet | listed only |
+## The programs
 
-</div>
+### Play and listen
 
-<p align="center">
-Also in development, with no release yet: <a href="https://github.com/Project-Colony/Artemis">Artemis</a> (chat client and relay server),
-<a href="https://github.com/Project-Colony/Avalon">Avalon</a> (writing studio), <a href="https://github.com/Project-Colony/GitSpace">GitSpace</a> (Git client),<br/>
-<a href="https://github.com/Project-Colony/KayaBot">KayaBot</a> (media renamer), <a href="https://github.com/Project-Colony/Roxanne">Roxanne</a> (code editor)
-and <a href="https://github.com/Project-Colony/Shift">Shift</a> (image viewer).<br/>
-Avalon, GitSpace, KayaBot, Roxanne and Shift already publish a <code>colony.json</code>, so Colony lists them as store cards with no download until their first release.
-</p>
-
-> **Status:** Colony installs and updates Collector, D1Gg2r, Grape, Lilypad, MemoryStick, Oasis, orCAL, Raven,
-> SAM · Colony Edition, Spotter and Xion, and SphereCord on Linux. Eidos, Exospine, Colony Firewall Control, Avalon, GitSpace,
-> KayaBot, Roxanne and Shift are listed only. Every app Colony installs, and Colony itself, ships release
-> builds signed with the organization's ed25519 key. Linux is the supported platform, where the released apps
-> are developed and tested. Windows and macOS builds are best-effort and are not code-signed: the shared release
-> workflow can add Authenticode through SignPath, but no app has turned it on yet, and macOS builds are not
-> notarized, so expect SmartScreen and Gatekeeper warnings.
-
-&nbsp;
-
-<h3 align="center">🧱 Infrastructure</h3>
-
-<div align="center">
-
-| Repository | What it is |
-|:---|:---|
-| **[Project-Colony-Resources](https://github.com/Project-Colony/Project-Colony-Resources)** | Shared design tokens and UI conventions, the `colony-ui` crate, the `colony.json` schema, the shared release signing workflow and the repository templates |
-| **[nix](https://github.com/Project-Colony/nix)** | Nix flake that packages Colony apps and tracks their releases automatically (SphereCord today) |
-| **[Arch-Colony](https://github.com/Project-Colony/Arch-Colony)** | Arch-derived Linux distribution (not a fork) with a signed `[colony]` repository and a hardened base; early, with an installable ISO. Of the Colony apps, `[colony]` ships only Colony Firewall Control so far; the rest is the distribution's own tooling (installer, `colonyctl`, keyring, mirrorlist) and `paru` |
-
-</div>
-
-&nbsp;
-
-<h3 align="center">🧠 Philosophy</h3>
-
-<p align="center">
-<b>One app, one purpose</b>: each Colony tool solves a single problem with clarity and precision.<br/>
-No feature bloat, no hidden complexity.
-</p>
-
-<p align="center">
-<b>Native performance matters</b>: nearly everything is built in Rust.<br/>
-Startup is instant, memory usage is minimal, and your CPU stays cool.
-</p>
-
-<p align="center">
-<b>Beauty is not optional</b>: Colony, Eidos, Raven, Grape, D1Gg2r, Xion and Colony Firewall Control<br/>
-share one theme library, <code>colony-ui</code>, so a palette looks the same wherever you meet it.<br/>
-KayaBot, Roxanne and Shift are built on it too, and Spotter and Lilypad move to it in their next release.<br/>
-Tools should look as good as they work.
-</p>
-
-<p align="center">
-<b>Linux first, honestly</b>: Linux is where the apps are built, used daily and tested.<br/>
-Several apps also ship Windows and macOS builds from the same source, on Apple Silicon and Intel alike;<br/>
-those are best-effort, and bug reports from them are welcome.
-</p>
-
-&nbsp;
-
-<h3 align="center">🛠 Tech Stack</h3>
-
-<div align="center">
-
-| Layer | Technology |
-|:-----:|:----------:|
-| **Language** | Rust · TypeScript · JavaScript |
-| **UI frameworks** | Iced, egui, Ratatui, Tauri, Electron |
-| **Data** | SQLite (via rusqlite), TOML and JSON on disk |
-| **Secrets** | OS keyring (Secret Service, Credential Manager, Keychain) |
-| **System access** | FUSE and mount namespaces, NFQUEUE and eBPF, NVML (NVIDIA), sysfs (AMD/Intel) |
-| **Platforms** | Linux (supported), Windows and macOS (best-effort) |
-| **Release** | GitHub Actions, release-please, AUR, Nix |
-
-</div>
-
-&nbsp;
-
-<h3 align="center">🎨 Theming</h3>
-
-<p align="center">
-The launcher ships <b>59 palettes across 26 families</b> from <code>colony-ui</code>, compiled into the binary:<br/>
-no theme files to download, no runtime parsing.
-</p>
-
-<table align="center">
+<table>
 <tr>
-<td align="center">🐱 <b>Catppuccin</b><br/><sub>Latte · Frappé · Macchiato · Mocha</sub></td>
-<td align="center">🪵 <b>Gruvbox</b><br/><sub>Light · Dark</sub></td>
-<td align="center">❄️ <b>Nord</b><br/><sub>Dark · Light</sub></td>
-<td align="center">🌊 <b>Kanagawa</b><br/><sub>Light · Dark · Journal · Dragon</sub></td>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Eidos"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/eidos.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Eidos"><b>Eidos</b></a><br>Mod manager for Bethesda games. Mods appear in a private view of the game, so the game's own folder is never touched.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Eidos?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux</sub></td>
 </tr>
 <tr>
-<td align="center">🌃 <b>Tokyo Night</b><br/><sub>Night · Day</sub></td>
-<td align="center">🌹 <b>Rosé Pine</b><br/><sub>Main · Moon · Dawn</sub></td>
-<td align="center">🌲 <b>Everforest</b><br/><sub>Dark · Light</sub></td>
-<td align="center">🧛 <b>Dracula</b><br/><sub>Dark · Light</sub></td>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Raven"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/raven.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Raven"><b>Raven</b></a><br>Runs Windows programs against a real Windows installation mounted as C:, where Wine would imitate one. Experimental.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Raven?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Spotter"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/spotter.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Spotter"><b>Spotter</b></a><br>One library for your Steam, GOG, Epic, Xbox and PlayStation games, with playtime and achievements.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Spotter?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/SAM-Colony-Edition"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/sam.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/SAM-Colony-Edition"><b>SAM · Colony Edition</b></a><br>Browse, unlock and edit the Steam achievements and stats of the games you own.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/SAM-Colony-Edition?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Grape"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/grape.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Grape"><b>Grape</b></a><br>Music player for the music you already own. Your folder is the library.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Grape?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Overdrive"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/overdrive.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Overdrive"><b>Overdrive</b></a><br>Library for local videos, images, audio and text, with your own tags, filters and visual previews.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Overdrive?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/KayaBot"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/kayabot.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/KayaBot"><b>KayaBot</b></a><br>Gives films and episodes clean names, looked up in TMDB, TheTVDB, TVmaze and OMDb.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/KayaBot?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
 </tr>
 </table>
 
-<p align="center">
-<sub>...and Everblush, Solarized, One Dark, Monokai Pro, Ayu, Material, Flexoki, Nightfox, Sonokai,<br/>
-Oxocarbon, Night Owl, Iceberg, Horizon, Melange, Synthwave '84, Modus, Parchment, and a fan-made Stellar Blade set.</sub>
-</p>
+### Talk
 
-<p align="center">
-Each theme combines with <b>8 accent colors</b>. SphereCord bundles 57 of the 59 palettes as Discord themes<br/>
-(all but Kanagawa Dragon and Parchment), so your Discord client matches the rest of the desktop.
-</p>
+<table>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/SphereCord"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/spherecord.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/SphereCord"><b>SphereCord</b></a><br>Discord client with Equicord installed and the Colony themes built in.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/SphereCord?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/DoroCord"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/dorocord.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/DoroCord"><b>DoroCord</b></a><br>Client mod for Discord Phoenix, Discord's native Rust client.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/DoroCord?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Artemis"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/artemis.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Artemis"><b>Artemis</b></a><br>Chat with servers, channels and encrypted direct messages, on a relay you can host. Early prototype.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Artemis?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Exospine"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/exospine.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Exospine"><b>Exospine</b></a><br>Email for IMAP, Gmail and Outlook accounts, in one portable program.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Exospine?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+</table>
 
-<p align="center">
-Colony, D1Gg2r, Eidos, Grape, MemoryStick, orCAL, Spotter and Xion offer a high-contrast mode,<br/>
-and Colony, MemoryStick and orCAL can also switch the interface to the OpenDyslexic font they bundle.<br/>
-Grape offers the same switch, and uses OpenDyslexic when the font is installed on the system.
-</p>
+### Write and build
 
-&nbsp;
+<table>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Avalon"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/avalon.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Avalon"><b>Avalon</b></a><br>Writing studio for novels, scripts and other long projects.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Avalon?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Roxanne"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/roxanne.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Roxanne"><b>Roxanne</b></a><br>Keyboard-first code editor without an IDE around it.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Roxanne?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/GitSpace"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/gitspace.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/GitSpace"><b>GitSpace</b></a><br>Git client for people whose repositories live on both GitHub and GitLab.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/GitSpace?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/MemoryStick"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/memorystick.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/MemoryStick"><b>MemoryStick</b></a><br>Shows a Markdown file the way GitHub does, with code, math and diagrams.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/MemoryStick?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+</table>
 
-<h3 align="center">🔏 Signed Releases</h3>
+### Every day
 
-<p align="center">
-Colony verifies its own updates against an <b>ed25519 public key compiled into the binary</b>,<br/>
-together with a signed <code>.meta</code> file that names the version, the file and its SHA-256.<br/>
-It refuses to install anything that fails: a missing, malformed or invalid signature<br/>
-aborts the update instead of trusting it.
-</p>
+<table>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/orCAL"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/orcal.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/orCAL"><b>orCAL</b></a><br>Calculator, in a phone-shaped window or a wide one with a scientific keypad.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/orCAL?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Xion"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/xion.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Xion"><b>Xion</b></a><br>File explorer with tabs, drives and favourites.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Xion?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Shift"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/shift.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Shift"><b>Shift</b></a><br>Image viewer for going through a folder from the keyboard.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Shift?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Oasis"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/oasis.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Oasis"><b>Oasis</b></a><br>The current weather in a notification, one hotkey away. No window and no account.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Oasis?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+</table>
 
-<p align="center">
-Every app Colony installs declares <code>"signed": true</code> in its manifest and publishes detached signatures<br/>
-against that same key, so a missing signature aborts the install. Most releases also carry the signed <code>.meta</code> file.<br/>
-Once an app has been installed with a verified signature or <code>.meta</code> file, the launcher<br/>
-refuses a later build without it: a repository cannot quietly stop signing.
-</p>
+### Look after your machine
 
-&nbsp;
+<table>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Colony-Firewall-Control"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/firewall.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Colony-Firewall-Control"><b>Colony Firewall Control</b></a><br>Asks before a program connects to the internet, and remembers your answer.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Colony-Firewall-Control?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Lilypad-Vault"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/lilypad.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Lilypad-Vault"><b>Lilypad</b></a><br>Password manager that keeps its vaults on your machine, for the desktop, the terminal and scripts.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Lilypad-Vault?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/D1Gg2r"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/digger.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/D1Gg2r"><b>D1Gg2r</b></a><br>System monitor with a history: processor, memory, disks, network, graphics card and processes.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/D1Gg2r?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Collector"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/collector.svg" width="52" alt=""></a></td>
+<td width="600"><a href="https://github.com/Project-Colony/Collector"><b>Collector</b></a><br>The same idea inside a terminal, on this machine or over SSH.</td>
+<td width="190"><img src="https://img.shields.io/github/v/release/Project-Colony/Collector?style=flat-square&amp;label=&amp;color=B5683A" alt="latest version"><br><sub>Linux, Windows, macOS</sub></td>
+</tr>
+</table>
 
-<h3 align="center">🌍 Internationalization</h3>
+Two of them are installed another way than from Colony: DoroCord and Overdrive, from their own release pages. Eidos and Colony Firewall Control appear in Colony, but need the installation described in their READMEs to do their full work.
 
-<p align="center">
-Interface translations are compiled into each binary:<br/>
-no language packs to download and no external files.
-</p>
+Linux is where the programs are made, used and tested. The Windows and macOS builds are best-effort and carry no Microsoft or Apple certificate, so both systems show a warning the first time.
 
-<p align="center">
-D1Gg2r offers <b>50 selectable languages</b> (falling back to English where a translation is incomplete),<br/>
-while Colony, Grape, MemoryStick, Oasis and orCAL are bilingual in <b>English and French</b>.<br/>
-Xion's interface is in French only until its next release, which adds English, and the other released apps are in English,<br/>
-except SphereCord, which shows Discord's own interface in the language set in Discord.
-</p>
+## Being built
 
-&nbsp;
+Nothing to install here yet. The code is open if you want to watch or help.
 
-<h3 align="center">🗺 Roadmap</h3>
+<table>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Levoire"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/levoire.svg" width="52" alt=""></a></td>
+<td width="363"><a href="https://github.com/Project-Colony/Levoire"><b>Levoire</b></a><br>Reader for comics and manhwa in CBZ files, with a library drawn as shelves.</td>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Photogenic"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/photogenic.svg" width="52" alt=""></a></td>
+<td width="363"><a href="https://github.com/Project-Colony/Photogenic"><b>Photogenic</b></a><br>Screenshots, with an editor for annotations.</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Tetrapod"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/tetrapod.svg" width="52" alt=""></a></td>
+<td width="363"><a href="https://github.com/Project-Colony/Tetrapod"><b>Tetrapod</b></a><br>File transfer between devices on the same local network.</td>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Tachy"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/tachy.svg" width="52" alt=""></a></td>
+<td width="363"><a href="https://github.com/Project-Colony/Tachy"><b>Tachy</b></a><br>Clipboard history for text, images and files.</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Providence"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/providence.svg" width="52" alt=""></a></td>
+<td width="363"><a href="https://github.com/Project-Colony/Providence"><b>Providence</b></a><br>Encrypted, scheduled backups of personal files.</td>
+<td width="64" align="center"><a href="https://github.com/Project-Colony/Gigas"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/programs/gigas.svg" width="52" alt=""></a></td>
+<td width="363"><a href="https://github.com/Project-Colony/Gigas"><b>Gigas</b></a><br>Shows what fills a disk.</td>
+</tr>
+</table>
 
-<p align="center">Here's what's ahead:</p>
+## Fifty-nine worlds
 
-<p align="center">
-◇ Colony Firewall Control installable from the Colony store<br/>
-◇ First releases for the apps still in development<br/>
-◇ Code-signed Windows builds<br/>
-◇ Wider translation coverage across the ecosystem<br/>
-◇ More packages in the Nix flake and the Arch Colony repository<br/>
-◇ Community-contributed apps and themes
-</p>
+<div align="center">
 
-&nbsp;
+<a href="https://crates.io/crates/colony-ui"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/themes.svg" width="880" alt="The 59 Colony themes, each a small world in its own colours, with the five of the Stellar Blade family in front"></a>
 
-<h3 align="center">👐 Contributing</h3>
+</div>
 
-<p align="center">
-Colony is open to contributions!<br/>
-Whether it's bug fixes, new utilities, theme additions, or translations, all help is welcome.
-</p>
+Each world above is a theme, in its own colours. Stellar Blade comes first: five fan-made palettes, named after EVE, Tachy, Lily, Enya and Kaya. Catppuccin, Gruvbox, Nord, Rosé Pine, Tokyo Night, Everforest, Dracula, Kanagawa and 17 more families follow. They all live in one library, [colony-ui](https://crates.io/crates/colony-ui), so a theme looks the same in every program that uses it. SphereCord brings nearly all of them to Discord.
 
-<p align="center">
-Each app lives in its own repository under the <a href="https://github.com/Project-Colony">Project-Colony</a> organization.<br/>
-Pick one, open an issue or submit a PR. Themes live in <a href="https://github.com/Project-Colony/Project-Colony-Resources">Project-Colony-Resources</a>.
-</p>
+## The rest of the colony
 
-<p align="center">
-Found a security problem? Please report it privately, as described in our <a href="https://github.com/Project-Colony/.github/blob/main/SECURITY.md">security policy</a>.
-</p>
+- [Arch Colony](https://github.com/Project-Colony/Arch-Colony) is a Linux distribution built on Arch, with a graphical installer and Colony Firewall Control running from the first boot. It uses Arch's own packages and adds a small signed repository.
+- [nix](https://github.com/Project-Colony/nix) packages the programs for Nix and NixOS. SphereCord is there today.
+- [Project-Colony-Resources](https://github.com/Project-Colony/Project-Colony-Resources) holds what the programs share: the themes, the design rules, the signing workflow and the templates for a new repository.
 
-&nbsp;
+## Join in
 
-<h3 align="center">📄 License</h3>
+Pick a program, open an issue or send a pull request. The [contributing guide](https://github.com/Project-Colony/.github/blob/main/CONTRIBUTING.md) explains how changes are written and reviewed. New themes and translations are as welcome as code.
 
-<p align="center">
-All Project Colony apps are licensed under the <b>GNU General Public License v3.0 or later</b> (GPL-3.0-or-later),<br/>
-except SAM · Colony Edition, which is GPL-3.0, inherited from upstream <a href="https://github.com/jsnli/Samira">Samira</a>.
-</p>
+If you find a security problem, please report it in private, as the [security policy](https://github.com/Project-Colony/.github/blob/main/SECURITY.md) describes.
 
-<p align="center">
-<sub>Third-party files bundled with an app keep their own licenses: Eidos, for instance, ships OMOD translations under GPL-3.0-only.</sub>
-</p>
-
-&nbsp;
-
-<p align="center">
-	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/misc/transparent.png" height="60" width="0px"/>
-</p>
-
-<p align="center">
-	<sub>Built with 🦀 and ❤️</sub>
-</p>
+The programs are under the GNU GPL, version 3 or later, except the forks that keep the licence of the project they come from: SAM · Colony Edition (GPL 3.0, from [Samira](https://github.com/jsnli/Samira)) and DoroCord (EUPL 1.2, from [Sunbird](https://github.com/sunbird-tools/sunbird)).
