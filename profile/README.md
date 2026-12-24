@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/colony.svg" width="880" alt="Project Colony drawn as a colony in space: Colony is the world in the middle, and every ring around it carries a family of programs. The outer ring, still being built, holds the programs that are not released yet.">
+<img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/colony.svg" width="880" alt="Project Colony drawn as a colony in space: Colony is the world in the middle, and every program is a light on one of the rings around it, with its logo floating above. The outer ring, still being built, holds the programs that are not released yet.">
 
 [Get Colony](#get-colony) | [The programs](#the-programs) | [Being built](#being-built) | [Themes](#fifty-nine-worlds) | [The rest of the colony](#the-rest-of-the-colony) | [Join in](#join-in)
 
@@ -8,7 +8,7 @@
 
 Project Colony is a family of small desktop programs. Each one does one job, nearly all are written in Rust, and all of them are free software. They are made for Linux first, and most also run on Windows and macOS.
 
-Colony is the world in the middle, and every ring around it carries a family of programs. The outer ring is still being built, like the programs on it.
+Colony is the world in the middle, and every light on the rings around it is a program. The outer ring is still being built, like the programs on it.
 
 ## Get Colony
 

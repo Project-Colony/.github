@@ -15,7 +15,13 @@ The pictures on the organization page are drawn by [`tools/draw.py`](tools/draw.
 tools/draw.py path/to/Project-Colony-Resources
 ```
 
-> **Status:** documentation only. The one script here draws the pictures, and nothing is released from this repository.
+The colony behind the programs is a 3D scene, made from numbers by [`tools/scene.py`](tools/scene.py). It has to be rendered again only when a ring gets or loses a program, or changes place. Both are set in [`tools/orbits.py`](tools/orbits.py). Render first, then run `draw.py`:
+
+```sh
+blender --background --python tools/scene.py -- tools/render
+```
+
+> **Status:** documentation only. The scripts here draw the pictures, and nothing is released from this repository.
 
 ## Privacy
 
