@@ -4,13 +4,15 @@
     tools/draw.py path/to/Project-Colony-Resources
 
 The page shows Project Colony as a colony in space: Colony is the world in the
-middle and every ring carries a family of programs. The outer ring is not
-finished, like the programs on it. Every theme of colony-ui is a small world in
-its own colours.
+middle, and every program is a light on one of the rings around it, with its logo
+as a hologram above. The outer ring is not finished, like the programs on it. The
+colony itself is rendered by scene.py into tools/render, and orbits.py tells both
+where the rings are. Every theme of colony-ui is a small world in its own colours.
 
-To add a program or mark one as released, edit RINGS and run this again. A
-program with a logo of its own shows it: put it in tools/icons as a square PNG,
-144 pixels wide. The others get a line drawing from ICONS until they have one.
+To add a program or mark one as released, edit RINGS here and STATIONS in
+orbits.py, render again with scene.py, then run this. A program with a logo of its
+own shows it: put it in tools/icons as a square PNG, 144 pixels wide. The others
+get a line drawing from ICONS until they have one.
 The fonts and the palettes come from a checkout of Project-Colony-Resources. Needs
 fontTools; text is drawn as outlines because an SVG shown by GitHub cannot load
 a font.
@@ -24,6 +26,8 @@ import pathlib
 import random
 import sys
 
+from orbits import CX, CY, HEIGHT, LENS, STATIONS, WIDTH, girders, point, project, spread
+
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -34,9 +38,10 @@ OUT = HERE.parent / "profile" / "assets"
 # Logos with a background of their own fill the whole station. The number is the
 # width of any other logo, in station radii.
 FILLS = {"dorocord", "digger", "orcal", "spherecord", "spotter", "sam", "memorystick"}
-WIDTH = {"raven": 1.36, "eidos": 1.72, "grape": 1.5, "xion": 1.45, "exospine": 1.62, "overdrive": 1.4, "firewall": 1.94}
+LOGO = {"raven": 1.36, "eidos": 1.72, "grape": 1.5, "xion": 1.45, "exospine": 1.62, "overdrive": 1.4, "firewall": 1.94}
 
-NIGHT, HULL, IVORY, COPPER, DUST, ICE = "#0A0C12", "#171A22", "#F1E6D6", "#D08A5A", "#9A8F85", "#CDEBF5"
+NIGHT, HULL, IVORY, COPPER, DUST = "#0A0C12", "#171A22", "#F1E6D6", "#D08A5A", "#9A8F85"
+LAMP, UNLIT = "#FFD9A0", "#E8A878"  # the light of a released program, and of one being built
 
 # Icons on a 24 by 24 grid: one silhouette, then its details. The silhouette is
 # lightly filled, so each one reads as a single shape at a glance.
@@ -73,13 +78,13 @@ ICONS = {
     "gigas": ("M3.5 3.5H20.5V20.5H3.5Z", "M12.6 3.5V20.5M12.6 11.4H20.5"),
 }
 
-# Rings from the inside out: half width, half height, angle of the first program,
-# whether the ring is released, and its programs, clockwise.
+# One line for each ring of orbits.py, from the inside out: whether it is finished
+# and its programs, clockwise. STATIONS there holds how many each one has.
 RINGS = [
-    (186, 142, 58, True, [("Firewall", "firewall"), ("Collector", "collector"), ("Lilypad", "lilypad"), ("D1Gg2r", "digger")]),
-    (334, 252, 44, True, [("orCAL", "orcal"), ("Xion", "xion"), ("Shift", "shift"), ("Oasis", "oasis"), ("MemoryStick", "memorystick"), ("GitSpace", "gitspace"), ("Roxanne", "roxanne"), ("Avalon", "avalon")]),
-    (482, 364, 30, True, [("Raven", "raven"), ("Eidos", "eidos"), ("Spotter", "spotter"), ("SAM", "sam"), ("Grape", "grape"), ("Overdrive", "overdrive"), ("KayaBot", "kayabot"), ("Exospine", "exospine"), ("SphereCord", "spherecord"), ("DoroCord", "dorocord"), ("Artemis", "artemis")]),
-    (606, 474, 0, False, [("Levoire", "levoire"), ("Photogenic", "photogenic"), ("Tetrapod", "tetrapod"), ("Tachy", "tachy"), ("Providence", "providence"), ("Gigas", "gigas")]),
+    (True, [("D1Gg2r", "digger"), ("SAM", "sam"), ("Raven", "raven")]),
+    (True, [("Grape", "grape"), ("Roxanne", "roxanne"), ("Xion", "xion"), ("Shift", "shift"), ("Avalon", "avalon"), ("MemoryStick", "memorystick"), ("GitSpace", "gitspace"), ("KayaBot", "kayabot")]),
+    (True, [("Lilypad", "lilypad"), ("Eidos", "eidos"), ("orCAL", "orcal"), ("SphereCord", "spherecord"), ("Collector", "collector"), ("Overdrive", "overdrive"), ("DoroCord", "dorocord"), ("Oasis", "oasis"), ("Spotter", "spotter"), ("Firewall", "firewall"), ("Exospine", "exospine"), ("Artemis", "artemis")]),
+    (False, [("Photogenic", "photogenic"), ("Tetrapod", "tetrapod"), ("Gigas", "gigas"), ("Tachy", "tachy"), ("Providence", "providence"), ("Levoire", "levoire")]),
 ]
 
 
@@ -103,11 +108,12 @@ class Type:
         return f'<path fill="{fill}" d="{pen.getCommands()}"/>'
 
 
-def icon(name, cx, cy, size, colour, weight=1.8):
+def icon(name, cx, cy, size, colour, weight=1.8, fill=""):
     k, (shape, detail) = size / 24, ICONS[name]
+    fill = fill or f'fill="{colour}" fill-opacity=".16"'
     out = f'<g transform="translate({cx - size / 2:.1f} {cy - size / 2:.1f}) scale({k:.3f})" fill="none" stroke="{colour}" stroke-width="{weight}" stroke-linecap="round" stroke-linejoin="round">'
     if shape:
-        out += f'<path fill="{colour}" fill-opacity=".16" d="{shape}"/>'
+        out += f'<path {fill} d="{shape}"/>'
     if detail:
         out += f'<path d="{detail}"/>'
     return out + "</g>"
@@ -120,41 +126,25 @@ def svg(width, height, title, body, style=""):
     )
 
 
-def spot(rx, ry, angle):
-    a = math.radians(angle)
-    return rx * math.cos(a), ry * math.sin(a)
+def path(ring, start=0.0, end=-math.tau):
+    """The line of a ring on the picture, clockwise from `start` to `end`."""
+    seen = (project(*point(ring, start + (end - start) * i / 90)) for i in range(91))
+    return "".join(f"{'L' if i else 'M'}{x:.1f} {y:.1f}" for i, (x, y, _) in enumerate(seen))
 
 
-def spread(rx, ry, start, count):
-    """Angles that put `count` programs at equal distances along the ellipse."""
-    steps = 1440
-    at = [spot(rx, ry, start + 360 * i / steps) for i in range(steps + 1)]
-    length = [0.0]
-    for a, b in zip(at, at[1:]):
-        length.append(length[-1] + math.dist(a, b))
-    out, i = [], 0
-    for k in range(count):
-        while length[i] < length[-1] * k / count:
-            i += 1
-        out.append(start + 360 * i / steps)
-    return out
+def missing():
+    """Dots where the outer ring is still to be built."""
+    return "".join(
+        f'<path d="{path(-1, stop, end)}" fill="none" stroke="{UNLIT}" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 10" opacity=".9"/>'
+        for _, stop, end in girders()
+    )
 
 
-def ring(cx, cy, rx, ry, done, rng, order):
-    """A thin orbit with the decks, masts and gaps of a long building site."""
-    box = f'cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none"'
-    decks = " ".join(str(rng.choice((2, 3, 5, 8, 14, 22) if i % 2 == 0 else (3, 4, 6, 9, 16))) for i in range(26))
-    masts = " ".join(str(rng.choice((1, 1.5, 2)) if i % 2 == 0 else rng.choice((7, 12, 19, 31))) for i in range(22))
-    if not done:
-        return (
-            f'<ellipse {box} stroke="{COPPER}" stroke-width="1.2" stroke-dasharray="2 9" opacity=".55"/>'
-            f'<ellipse {box} stroke="{COPPER}" stroke-width="5" stroke-dasharray="26 7 9 60 14 210 5 90 30 8 12 330" opacity=".32"/>'
-        )
+def light(ring):
+    """The lamp of a shuttle that runs along a ring."""
     return (
-        f'<ellipse {box} stroke="{COPPER}" stroke-width="1" opacity=".5"/>'
-        f'<ellipse {box} stroke="{COPPER}" stroke-width="6" stroke-dasharray="{decks}" opacity=".42"/>'
-        f'<ellipse {box} stroke="{IVORY}" stroke-width="13" stroke-dasharray="{masts}" opacity=".20"/>'
-        f'<ellipse class="glint" style="animation-duration:{26 + 9 * order}s" pathLength="1000" {box} stroke="{IVORY}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="26 974"/>'
+        f'<path class="glint" style="animation-duration:{60 + 20 * ring}s" pathLength="1000" d="{path(ring)}" fill="none" '
+        f'stroke="#FFE9C8" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 1000"/>'
     )
 
 
@@ -164,7 +154,7 @@ def logo(name, x, y, r):
     if not file.exists():
         return None
     data = base64.b64encode(file.read_bytes()).decode()
-    side, clip = r * WIDTH.get(name, 2.0), ""
+    side, clip = r * LOGO.get(name, 2.0), ""
     if name in FILLS:
         clip = f' clip-path="url(#c-{name})"'
     return (
@@ -188,54 +178,106 @@ def station(name, x, y, r, done=True):
     )
 
 
-def world(x, y, r, dark, light, glow=True):
+def beacon(x, y, done):
+    """The lens of a projector: lit when its program is released."""
+    if not done:
+        return f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="6.5" ry="5" fill="{NIGHT}" stroke="{UNLIT}" stroke-width="1.5"/>'
+    return (
+        f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="26" ry="20" fill="url(#glow)"/>'
+        f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="6.5" ry="5" fill="#FFF6E6"/>'
+    )
+
+
+def cone(x, y, wide, high, extra):
+    return f'<path d="M{x - 5:.1f} {y:.1f}L{x - wide:.1f} {y - high:.1f}H{x + wide:.1f}L{x + 5:.1f} {y:.1f}Z" {extra}/>'
+
+
+def hologram(name, x, y, done):
+    """The light of a program on its quay and the logo it projects. A program that is
+    being built has a dark lens and the outline of a beam."""
+    side, top = 42, y - 50
+    dark = f'<circle cx="{x:.1f}" cy="{top:.1f}" r="40" fill="url(#shade)"/>'
+    if not done:
+        return (
+            dark + cone(x, y, 21, 30, f'fill="{UNLIT}" fill-opacity=".07" stroke="{UNLIT}" stroke-opacity=".6" stroke-dasharray="2 4"')
+            + beacon(x, y, False) + icon(name, x, top, side, UNLIT, 1.9)
+        )
+    file = HERE / "icons" / f"{name}.png"
+    if file.exists():
+        data, clip, corner = base64.b64encode(file.read_bytes()).decode(), "", f'x="{x - side / 2:.1f}" y="{top - side / 2:.1f}" width="{side}" height="{side}"'
+        if name in FILLS | {"eidos"}:  # square pictures get round corners
+            clip = f' clip-path="url(#h-{name})"'
+            dark += f'<clipPath id="h-{name}"><rect {corner} rx="10"/></clipPath>'
+        art = f'<image {corner}{clip} href="data:image/png;base64,{data}"/>'
+    else:
+        art = icon(name, x, top, side + 2, IVORY, 2.2, 'fill="url(#body)"')
+    wait = f'style="animation-delay:-{(x * 7 + y * 3) % 90 / 10:.1f}s"'
+    return (
+        dark + f'<g class="beam" {wait}>' + "".join(cone(x, y, wide, 62, 'fill="url(#ray)"') for wide in (30, 23, 15)) + "</g>"
+        + beacon(x, y, True)
+        + f'<g transform="translate({x:.1f} {y:.1f})"><ellipse class="scan" {wait} rx="24" ry="7" fill="none" stroke="{LAMP}" opacity="0"/></g>'
+        + f'<g filter="url(#lit)">{art}</g>'
+    )
+
+
+def world(x, y, r, dark, light):
     """A globe lit from the upper right."""
-    dx, dy = r * 0.52, r * 0.30
-    out = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 2.6:.1f}" fill="url(#glow)"/>' if glow else ""
     end = (x - r * 0.50, y - r * 0.866), (x + r * 0.50, y + r * 0.866)
-    return out + (
+    return (
         f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{dark}"/>'
         f'<path fill="{light}" d="M{end[0][0]:.1f} {end[0][1]:.1f}A{r} {r} 0 0 1 {end[1][0]:.1f} {end[1][1]:.1f}A{r * 1.25:.1f} {r * 1.25:.1f} 0 0 0 {end[0][0]:.1f} {end[0][1]:.1f}Z"/>'
     )
 
 
+def picture(name):
+    return "data:image/webp;base64," + base64.b64encode((HERE / "render" / f"{name}.webp").read_bytes()).decode()
+
+
 def colony(bold, medium):
-    width, height, cx, cy = 1320, 1180, 660, 630
     rng = random.Random(11)
     out = [
-        f'<defs><radialGradient id="glow"><stop stop-color="{ICE}" stop-opacity=".22"/><stop offset=".45" stop-color="#7FB6D6" stop-opacity=".07"/><stop offset="1" stop-color="{ICE}" stop-opacity="0"/></radialGradient>'
-        f'<radialGradient id="sky" cx=".5" cy=".55" r=".75"><stop stop-color="#1A1719"/><stop offset=".55" stop-color="#0E1017"/><stop offset="1" stop-color="{NIGHT}"/></radialGradient>'
-        f'<clipPath id="frame"><rect width="{width}" height="{height}" rx="26"/></clipPath></defs>'
-        f'<g clip-path="url(#frame)"><rect width="{width}" height="{height}" fill="url(#sky)"/>'
+        f'<defs><clipPath id="frame"><rect width="{WIDTH}" height="{HEIGHT}" rx="26"/></clipPath>'
+        f'<radialGradient id="glow"><stop stop-color="{LAMP}" stop-opacity=".8"/><stop offset=".4" stop-color="{LAMP}" stop-opacity=".25"/><stop offset="1" stop-color="{LAMP}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="shade"><stop stop-color="{NIGHT}" stop-opacity=".88"/><stop offset=".55" stop-color="{NIGHT}" stop-opacity=".62"/><stop offset="1" stop-color="{NIGHT}" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="ray" x1="0" y1="1" x2="0" y2="0"><stop stop-color="{LAMP}" stop-opacity=".42"/><stop offset=".5" stop-color="{LAMP}" stop-opacity=".14"/><stop offset="1" stop-color="{LAMP}" stop-opacity="0"/></linearGradient>'
+        f'<linearGradient id="body" x1="0" y1="1" x2="0" y2="0"><stop stop-color="{LAMP}" stop-opacity=".72"/><stop offset="1" stop-color="{IVORY}" stop-opacity=".22"/></linearGradient>'
+        # A warm halo below each logo.
+        f'<filter id="lit" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="{LAMP}" flood-opacity=".6"/></filter></defs>'
+        f'<g clip-path="url(#frame)"><image width="{WIDTH}" height="{HEIGHT}" preserveAspectRatio="none" href="{picture("sky")}"/>'
     ]
-    for _ in range(230):
-        x, y, r = rng.uniform(0, width), rng.uniform(0, height), rng.choice((0.8, 1, 1.2, 1.9))
-        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{IVORY}" opacity="{rng.uniform(.15, .7):.2f}"/>')
-    turn = f'<g transform="rotate(-9 {cx} {cy})">'
-    out.append(turn + "".join(ring(cx, cy, rx, ry, done, rng, i) for i, (rx, ry, _, done, _) in enumerate(RINGS)) + "</g>")
-    out.append(world(cx, cy, 58, "#1B2026", ICE))
-    out.append(bold.draw("Colony", cx, cy + 92, 24, IVORY, middle=True))
-    tilt, names = math.radians(-9), []
-    for rx, ry, start, done, programs in RINGS:
-        for (label, name), angle in zip(programs, spread(rx, ry, start, len(programs))):
-            px, py = spot(rx, ry, angle)
-            x, y = cx + px * math.cos(tilt) - py * math.sin(tilt), cy + px * math.sin(tilt) + py * math.cos(tilt)
-            out.append(station(name, x, y, 32 if done else 29, done))
-            type_, colour, size = (bold, IVORY, 18.5) if done else (medium, COPPER, 17.5)
-            w = type_.width(label, size)
-            out.append(f'<rect x="{x - w / 2 - 6:.1f}" y="{y + 43:.1f}" width="{w + 12:.1f}" height="24" rx="6" fill="{NIGHT}" opacity=".72"/>')
-            out.append(type_.draw(label, x, y + 61, size, colour, middle=True))
+    for _ in range(260):
+        x, y, r = rng.uniform(0, WIDTH), rng.uniform(0, HEIGHT), rng.choice((0.7, 0.9, 1.1, 1.7))
+        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{IVORY}" opacity="{rng.uniform(.15, .75):.2f}"/>')
+    out.append(missing())
+    out.append(f'<image width="{WIDTH}" height="{HEIGHT}" href="{picture("colony")}"/>')
+    out += [light(i) for i, (done, _) in enumerate(RINGS) if done]
+    names, signs = [], [bold.draw("Colony", CX, CY + 104, 22, IVORY, middle=True)]
+    for i, (done, programs) in enumerate(RINGS):
+        assert STATIONS[i][1] == len(programs), f"ring {i} has {len(programs)} programs: change STATIONS and render again"
+        for (label, name), angle in zip(programs, spread(i, *STATIONS[i])):
+            x, y, _ = project(*point(i, angle, LENS))
+            out.append(hologram(name, x, y, done))
+            signs.append((bold if done else medium).draw(label, x, y + 38, 18.5, IVORY if done else UNLIT, middle=True))
             if done:
                 names.append(label)
+    # A dark halo around each name, made of wide lines: a filter as large as the picture
+    # would be computed again for every frame.
+    halo = "".join(f'<use href="#names" stroke-width="{wide}" opacity="{1.6 / wide:.2f}"/>' for wide in range(16, 2, -2))
+    out.append(f'<g stroke="#000" stroke-linejoin="round">{halo}</g><g id="names">{"".join(signs)}</g>')
     out.append(bold.draw("PROJECT COLONY", 56, 92, 50, IVORY, track=3))
-    out.append(medium.draw("small desktop programs,", 58, 130, 21, DUST))
-    out.append(medium.draw("one launcher that looks after them", 58, 158, 21, DUST))
-    y = height - 52
-    out.append(f'<circle cx="72" cy="{y}" r="11" fill="{HULL}" stroke="{COPPER}" stroke-width="2.4"/>' + medium.draw("released", 94, y + 7, 19, DUST))
-    out.append(f'<circle cx="222" cy="{y}" r="11" fill="none" stroke="{COPPER}" stroke-width="1.6" stroke-dasharray="4 3.6"/>' + medium.draw("being built", 244, y + 7, 19, DUST))
+    out.append(medium.draw("small desktop programs,", 58, 130, 21, "#C9BBAB"))
+    out.append(medium.draw("one launcher that looks after them", 58, 158, 21, "#C9BBAB"))
+    y = HEIGHT - 52
+    out.append(beacon(72, y, True) + medium.draw("released", 94, y + 7, 19, "#C9BBAB"))
+    out.append(beacon(222, y, False) + medium.draw("being built", 244, y + 7, 19, "#C9BBAB"))
     out.append("</g>")
-    style = ".glint{animation:g linear infinite}@keyframes g{to{stroke-dashoffset:-1000}}@media(prefers-reduced-motion:reduce){.glint{animation:none}}"
-    return svg(width, height, f"Project Colony as a colony in space, with Colony in the middle. Released programs on the rings: {', '.join(names)}.", "".join(out), style)
+    style = (
+        ".glint{animation:g linear infinite}@keyframes g{to{stroke-dashoffset:-1000}}"
+        ".beam{animation:b 9s ease-in-out infinite}@keyframes b{50%{opacity:.65}}"
+        ".scan{animation:s 9s ease-out infinite}@keyframes s{0%{transform:scale(.25);opacity:.7}35%,to{transform:translateY(-30px);opacity:0}}"
+        "@media(prefers-reduced-motion:reduce){.glint,.beam,.scan{animation:none}}"
+    )
+    return svg(WIDTH, HEIGHT, f"Project Colony as a colony in space, with Colony in the middle. Released programs on the rings: {', '.join(names)}.", "".join(out), style)
 
 
 def themes(source, bold, medium):
@@ -256,7 +298,7 @@ def themes(source, bold, medium):
     def globe(v, x, y, size, line):
         accent = v["swatch"]["accent"]
         return (
-            f'<g><title>{html.escape(v["label"]["en"])}</title>' + world(x, y, size, v["palette"]["bg_primary"], accent, glow=False)
+            f'<g><title>{html.escape(v["label"]["en"])}</title>' + world(x, y, size, v["palette"]["bg_primary"], accent)
             + f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size}" fill="none" stroke="{accent}" stroke-width="{line}"/></g>'
         )
 
@@ -281,7 +323,7 @@ def main():
     (OUT / "programs").mkdir(parents=True, exist_ok=True)
     (OUT / "colony.svg").write_text(colony(bold, medium))
     (OUT / "themes.svg").write_text(themes(json.loads((shared / "generated/themes.json").read_text()), bold, medium))
-    for name, done in [("colony", True)] + [(n, d) for *_, d, programs in RINGS for _, n in programs]:
+    for name, done in [("colony", True)] + [(n, d) for d, programs in RINGS for _, n in programs]:
         (OUT / "programs" / f"{name}.svg").write_text(svg(80, 80, name, station(name, 40, 40, 33, done)))
 
 
