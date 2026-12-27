@@ -9,7 +9,7 @@
 This is the community health repository of the [Project-Colony](https://github.com/Project-Colony) organization.
 [`profile/README.md`](profile/README.md) is the organization page, [`SECURITY.md`](SECURITY.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) are the defaults for every repository that has none of its own, and [`.github/FUNDING.yml`](.github/FUNDING.yml) holds the funding links.
 
-The pictures on the organization page are drawn by [`tools/draw.py`](tools/draw.py). When a program is released, renamed or gets a logo, change it there and in `profile/README.md`, then run:
+The organization page is text and shows none of the pictures in [`profile/assets`](profile/assets). [Colony's README](https://github.com/Project-Colony/Colony) shows `themes.svg` from there, so keep that file at its address. [`tools/draw.py`](tools/draw.py) draws them all:
 
 ```sh
 tools/draw.py path/to/Project-Colony-Resources
